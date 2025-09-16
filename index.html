@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>永續生活AI教練 | Sustainable Life Coach</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5016;
+            --secondary: #8b4513;
+            --accent: #ff6b35;
+            --nature: #4a7c59;
+            --earth: #8b7355;
+            --sky: #87ceeb;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--light) 0%, #e8f5e8 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--nature) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .section {
+            display: none;
+            padding: 2rem 0;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--nature) 0%, var(--primary) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(100vw); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--nature);
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1);
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            background: var(--light);
+            border: 2px dashed var(--nature);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            background: #f0f8f0;
+            border-color: var(--primary);
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Progress */
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 25px;
+            padding: 3px;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--nature) 0%, var(--accent) 100%);
+            height: 25px;
+            border-radius: 25px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Map */
+        .map-container {
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+            position: relative;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--nature);
+        }
+
+        /* NFT Gallery */
+        .nft-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .nft-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .nft-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .nft-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, var(--nature) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .nft-info {
+            padding: 1rem;
+        }
+
+        .nft-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .nft-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Challenges */
+        .challenge-item {
+            background: white;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .challenge-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        /* Animations */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--nature);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1500;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                永續生活AI教練
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">首頁</a></li>
+                <li><a onclick="showSection('habits')">生活習慣</a></li>
+                <li><a onclick="showSection('challenges')">永續挑戰</a></li>
+                <li><a onclick="showSection('map')">永續地圖</a></li>
+                <li><a onclick="showSection('nft')">文化NFT</a></li>
+                <li><a onclick="showSection('progress')">進度追蹤</a></li>
+            </ul>
+            <div class="user-menu">
+                <span id="userGreeting" style="display:none;"></span>
+                <button class="btn" onclick="showModal('loginModal')" id="loginBtn">登入/註冊</button>
+                <button class="btn" onclick="logout()" id="logoutBtn" style="display:none;">登出</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h1>🌱 永續生活AI教練</h1>
+                    <p>結合台灣文化與AI智慧，打造專屬的永續生活計劃</p>
+                    <button class="btn" onclick="showSection('habits')">開始我的永續之旅</button>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="card-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-utensils"></i> 在地永續飲食</h3>
+                        <p>根據您的飲食偏好，推薦使用台灣在地食材的低碳食譜，融入原住民智慧的循環利用概念。</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-recycle"></i> 文化回收創藝</h3>
+                        <p>將傳統工藝與環保理念結合，創造獨特的DIY回收藝術品，讓廢物重獲新生。</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-map-marked-alt"></i> 永續生活地圖</h3>
+                        <p>發現附近的永續店家、有機市集和環保活動，建立您的永續生活圈。</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-medal"></i> 文化永續NFT</h3>
+                        <p>完成挑戰獲得融入台灣文化元素的數位徽章，可分享炫耀或兌換實體禮品。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits Section -->
+        <section id="habits" class="section">
+            <div class="container">
+                <div class="card">
+                    <h2><i class="fas fa-clipboard-list"></i> 生活習慣分析</h2>
+                    <p>請詳細填寫您的日常習慣，AI將為您量身打造永續挑戰計劃。</p>
+                    
+                    <form id="habitsForm">
+                        <div class="form-group">
+                            <label>飲食偏好</label>
+                            <select id="dietPreference" name="diet">
+                                <option value="omnivore">雜食</option>
+                                <option value="vegetarian">素食</option>
+                                <option value="vegan">純素</option>
+                                <option value="local">在地食材優先</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>主要出行方式</label>
+                            <select id="transportation" name="transport">
+                                <option value="car">汽車</option>
+                                <option value="scooter">機車</option>
+                                <option value="public">大眾運輸</option>
+                                <option value="bike">腳踏車</option>
+                                <option value="walk">步行</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>購物習慣</label>
+                            <textarea id="shoppingHabits" name="shopping" rows="3" placeholder="請描述您的購物習慣，例如：喜歡網購、常逛百貨公司、偏好二手商品等"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>居住環境</label>
+                            <select id="livingSpace" name="living">
+                                <option value="apartment">公寓</option>
+                                <option value="house">透天厝</option>
+                                <option value="dorm">宿舍</option>
+                                <option value="shared">合租</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>上傳生活照片（可選）</label>
+                            <div class="file-upload">
+                                <input type="file" id="lifePhotos" multiple accept="image/*">
+                                <i class="fas fa-camera" style="font-size: 2rem; color: var(--nature);"></i>
+                                <p>點擊上傳您的日常生活照片</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn">
+                            <i class="fas fa-magic"></i> 生成我的永續計劃
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges Section -->
+        <section id="challenges" class="section">
+            <div class="container">
+                <h2><i class="fas fa-tasks"></i> 我的永續挑戰</h2>
+                <div id="challengesList">
+                    <div class="challenge-item">
+                        <div class="challenge-header">
+                            <div class="challenge-title">本週挑戰：台式素食週</div>
+                            <div class="challenge-status status-progress">進行中</div>
+                        </div>
+                        <p>嘗試一週台灣傳統素食，減少碳足跡。推薦食譜包括：素肉燥飯、麻油麵線、滷豆腐等。</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 60%;">60%</div>
+                        </div>
+                    </div>
+
+                    <div class="challenge-item">
+                        <div class="challenge-header">
+                            <div class="challenge-title">DIY挑戰：寶特瓶燈籠製作</div>
+                            <div class="challenge-status status-pending">待開始</div>
+                        </div>
+                        <p>運用原住民傳統工藝概念，將廢棄寶特瓶改造成美麗的節慶燈籠。</p>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="generateNewChallenge()">
+                    <i class="fas fa-plus"></i> 獲取新挑戰
+                </button>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="map" class="section">
+            <div class="container">
+                <h2><i class="fas fa-map-marked-alt"></i> 永續生活地圖</h2>
+                <p>探索您附近的永續店家、有機市集和環保活動地點。</p>
+                
+                <div class="map-container">
+                    <div style="text-align: center; color: var(--nature);">
+                        <i class="fas fa-map" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                        <h3>Google Maps 整合區域</h3>
+                        <p>此處將整合 Google Maps API<br>顯示附近的永續店家和活動地點</p>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h4><i class="fas fa-store"></i> 附近永續店家</h4>
+                        <ul>
+                            <li>🌱 Green Market 有機超市 - 距離 0.5km</li>
+                            <li>♻️ 循環咖啡 - 距離 0.8km</li>
+                            <li>🥬 田媽媽有機農場 - 距離 2.1km</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4><i class="fas fa-calendar-alt"></i> 近期活動</h4>
+                        <ul>
+                            <li>🎭 原住民文化永續展 - 本週六</li>
+                            <li>🌿 淨灘志工活動 - 下週日</li>
+                            <li>🎨 回收藝術工作坊 - 11/25</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NFT Section -->
+        <section id="nft" class="section">
+            <div class="container">
+                <h2><i class="fas fa-medal"></i> 我的文化永續NFT收藏</h2>
+                <p>完成永續挑戰，獲得融入台灣文化的獨特數位徽章。</p>
+
+                <div class="nft-gallery" id="nftGallery">
+                    <div class="nft-card">
+                        <div class="nft-image">🌾</div>
+                        <div class="nft-info">
+                            <div class="nft-title">稻米守護者</div>
+                            <div class="nft-description">完成一個月在地食材挑戰獲得</div>
+                        </div>
+                    </div>
+                    
+                    <div class="nft-card">
+                        <div class="nft-image">🏺</div>
+                        <div class="nft-info">
+                            <div class="nft-title">陶藝再生師</div>
+                            <div class="nft-description">成功完成10個回收DIY項目</div>
+                        </div>
+                    </div>
+
+                    <div class="nft-card">
+                        <div class="nft-image">🚴</div>
+                        <div class="nft-info">
+                            <div class="nft-title">綠色行者</div>
+                            <div class="nft-description">連續30天使用環保交通工具</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>NFT獎勵系統</h3>
+                    <p>您的NFT可以：</p>
+                    <ul style="margin: 1rem 0; padding-left: 2rem;">
+                        <li>分享到社群媒體炫耀成就</li>
+                        <li>兌換合作品牌的專屬優惠券</li>
+                        <li>參與限定的永續活動</li>
+                        <li>解鎖進階挑戰內容</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="section">
+            <div class="container">
+                <h2><i class="fas fa-chart-line"></i> 進度追蹤</h2>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>本月永續指數</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 75%;">75分</div>
+                        </div>
+                        <p>比上個月提升了15%！</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>碳足跡減少</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 60%;">-12kg CO₂</div>
+                        </div>
+                        <p>相當於種植了3棵樹！</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>習慣改變預測</h3>
+                    <p>根據AI分析您的行為模式，預測未來改變：</p>
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">🔮 AI智慧建議</h4>
+                        <p>基於您最近的進展，建議您下週開始嘗試「騎腳踏車通勤」挑戰。根據分析，您有87%的機會成功完成這個挑戰，這將進一步減少15%的交通碳排放。</p>
+                        <p style="margin-top: 1rem; font-style: italic; color: var(--secondary);">💡 文化智慧：就像泰雅族的「Gaga」精神，透過集體智慧和相互扶持，我們能夠建立更永續的生活方式。</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>成就統計</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                        <div style="text-align: center; padding: 1rem; background: #f0f8f0; border-radius: 10px;">
+                            <h4 style="color: var(--nature); font-size: 2rem;">23</h4>
+                            <p>已完成挑戰</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: #fff3cd; border-radius: 10px;">
+                            <h4 style="color: var(--secondary); font-size: 2rem;">8</h4>
+                            <p>NFT收藏</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: #f8d7da; border-radius: 10px;">
+                            <h4 style="color: var(--accent); font-size: 2rem;">156</h4>
+                            <p>永續積分</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>歡迎加入永續生活</h2>
+            
+            <div id="loginForm">
+                <h3>登入</h3>
+                <div class="form-group">
+                    <label>電子信箱</label>
+                    <input type="email" id="registerEmail" placeholder="請輸入您的電子信箱">
+                </div>
+                <div class="form-group">
+                    <label>密碼</label>
+                    <input type="password" id="registerPassword" placeholder="請設定密碼">
+                </div>
+                <div class="form-group">
+                    <label>居住地區</label>
+                    <select id="registerLocation">
+                        <option value="taipei">台北市</option>
+                        <option value="taichung">台中市</option>
+                        <option value="kaohsiung">高雄市</option>
+                        <option value="tainan">台南市</option>
+                        <option value="taitung">台東縣</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="register()" style="width: 100%; margin-bottom: 1rem;">註冊</button>
+                <p style="text-align: center;">
+                    已有帳號？ <a href="#" onclick="toggleForm()" style="color: var(--nature); text-decoration: underline; cursor: pointer;">立即登入</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // 全域變數
+        let currentUser = null;
+        let userProgress = {
+            sustainabilityScore: 75,
+            carbonReduction: 12,
+            completedChallenges: 23,
+            nftCount: 8,
+            sustainabilityPoints: 156
+        };
+
+        let challenges = [
+            {
+                id: 1,
+                title: "台式素食週",
+                description: "嘗試一週台灣傳統素食，減少碳足跡。推薦食譜包括：素肉燥飯、麻油麵線、滷豆腐等。",
+                status: "progress",
+                progress: 60,
+                category: "diet"
+            },
+            {
+                id: 2,
+                title: "寶特瓶燈籠製作",
+                description: "運用原住民傳統工藝概念，將廢棄寶特瓶改造成美麗的節慶燈籠。",
+                status: "pending",
+                progress: 0,
+                category: "diy"
+            }
+        ];
+
+        let nftCollection = [
+            {
+                id: 1,
+                title: "稻米守護者",
+                description: "完成一個月在地食材挑戰獲得",
+                emoji: "🌾",
+                earned: true
+            },
+            {
+                id: 2,
+                title: "陶藝再生師", 
+                description: "成功完成10個回收DIY項目",
+                emoji: "🏺",
+                earned: true
+            },
+            {
+                id: 3,
+                title: "綠色行者",
+                description: "連續30天使用環保交通工具",
+                emoji: "🚴",
+                earned: true
+            }
+        ];
+
+        // 模擬AI機器學習邏輯
+        class SustainabilityAI {
+            constructor() {
+                this.userModel = {
+                    preferences: {},
+                    behaviorPattern: {},
+                    successPrediction: {}
+                };
+            }
+
+            // 分析使用者習慣
+            analyzeHabits(habitsData) {
+                const analysis = {
+                    carbonFootprint: this.calculateCarbonFootprint(habitsData),
+                    sustainabilityLevel: this.assessSustainabilityLevel(habitsData),
+                    recommendations: this.generateRecommendations(habitsData)
+                };
+                
+                this.userModel.preferences = habitsData;
+                return analysis;
+            }
+
+            calculateCarbonFootprint(data) {
+                let score = 100; // 基準分數
+                
+                // 根據飲食偏好調整
+                const dietScores = {
+                    'vegan': -30,
+                    'vegetarian': -20,
+                    'local': -15,
+                    'omnivore': 0
+                };
+                score += dietScores[data.diet] || 0;
+
+                // 根據交通方式調整
+                const transportScores = {
+                    'walk': -25,
+                    'bike': -20,
+                    'public': -15,
+                    'scooter': -5,
+                    'car': 10
+                };
+                score += transportScores[data.transport] || 0;
+
+                return Math.max(20, Math.min(100, score));
+            }
+
+            assessSustainabilityLevel(data) {
+                const footprint = this.calculateCarbonFootprint(data);
+                if (footprint <= 40) return "優秀";
+                if (footprint <= 60) return "良好";
+                if (footprint <= 80) return "普通";
+                return "需改善";
+            }
+
+            generateRecommendations(data) {
+                const recommendations = [];
+                
+                if (data.diet === 'omnivore') {
+                    recommendations.push({
+                        type: 'diet',
+                        title: '一週一素食',
+                        description: '嘗試每週一天素食，推薦台灣傳統素食料理，如素滷麵、菜脯蛋等。',
+                        culturalWisdom: '就像佛教文化中的慈悲理念，減少對動物的傷害也是永續生活的一部分。'
+                    });
+                }
+
+                if (data.transport === 'car') {
+                    recommendations.push({
+                        type: 'transport',
+                        title: '綠色通勤挑戰',
+                        description: '嘗試一週兩天使用大眾運輸或騎腳踏車上班。',
+                        culturalWisdom: '學習原住民與自然和諧共處的智慧，減少對環境的負擔。'
+                    });
+                }
+
+                if (data.shopping && data.shopping.includes('網購')) {
+                    recommendations.push({
+                        type: 'shopping',
+                        title: '在地市集探索',
+                        description: '發現附近的傳統市場和有機小農，支持在地經濟。',
+                        culturalWisdom: '延續台灣傳統「逗陣」文化，與在地社區建立連結。'
+                    });
+                }
+
+                return recommendations;
+            }
+
+            // 預測挑戰成功率
+            predictSuccess(challengeType, userHistory) {
+                // 簡化的機器學習模型
+                let baseRate = 0.6;
+                
+                if (userHistory && userHistory.completedChallenges > 10) {
+                    baseRate += 0.2;
+                }
+                
+                if (challengeType === 'diet' && this.userModel.preferences.diet !== 'omnivore') {
+                    baseRate += 0.15;
+                }
+                
+                if (challengeType === 'transport' && this.userModel.preferences.transport === 'bike') {
+                    baseRate += 0.2;
+                }
+
+                return Math.min(0.95, baseRate);
+            }
+
+            // 生成個人化挑戰
+            generatePersonalizedChallenge(userPreferences) {
+                const challengeTemplates = {
+                    diet: [
+                        {
+                            title: "客家料理永續週",
+                            description: "學習客家人惜物愛物的精神，嘗試製作客家小炒、梅干扣肉等使用完整食材的料理。",
+                            culturalElement: "客家文化"
+                        },
+                        {
+                            title: "原住民野菜挑戰",
+                            description: "探索台灣原住民的野菜智慧，嘗試龍鬚菜、山蘇等營養豐富的野生蔬菜。",
+                            culturalElement: "原住民文化"
+                        }
+                    ],
+                    diy: [
+                        {
+                            title: "竹編文創再生",
+                            description: "學習傳統竹編工藝，將廢棄物品改造成實用的家居用品。",
+                            culturalElement: "傳統工藝"
+                        },
+                        {
+                            title: "布袋戲偶回收創作",
+                            description: "運用回收材料製作迷你布袋戲偶，傳承台灣傳統戲曲文化。",
+                            culturalElement: "傳統戲曲"
+                        }
+                    ]
+                };
+
+                const categories = Object.keys(challengeTemplates);
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                const templates = challengeTemplates[randomCategory];
+                const randomTemplate = templates[Math.floor(Math.random() * templates.length)];
+
+                return {
+                    ...randomTemplate,
+                    category: randomCategory,
+                    status: "pending",
+                    progress: 0,
+                    id: Date.now()
+                };
+            }
+        }
+
+        // 初始化AI系統
+        const sustainabilityAI = new SustainabilityAI();
+
+        // 工具函數
+        function showSection(sectionName) {
+            // 隱藏所有section
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // 顯示目標section
+            document.getElementById(sectionName).classList.add('active');
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function toggleForm() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // 使用者認證
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                // 模擬登入成功
+                currentUser = {
+                    name: email.split('@')[0],
+                    email: email,
+                    location: 'taipei'
+                };
+                
+                updateUserInterface();
+                closeModal('loginModal');
+                showNotification('登入成功！歡迎回到永續生活AI教練！');
+            } else {
+                showNotification('請填寫完整的登入資訊', 'error');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const location = document.getElementById('registerLocation').value;
+            
+            if (name && email && password) {
+                // 模擬註冊成功
+                currentUser = {
+                    name: name,
+                    email: email,
+                    location: location
+                };
+                
+                updateUserInterface();
+                closeModal('loginModal');
+                showNotification('註冊成功！歡迎加入永續生活大家庭！');
+            } else {
+                showNotification('請填寫完整的註冊資訊', 'error');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            updateUserInterface();
+            showNotification('您已成功登出');
+            showSection('home');
+        }
+
+        function updateUserInterface() {
+            const userGreeting = document.getElementById('userGreeting');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (currentUser) {
+                userGreeting.textContent = `你好，${currentUser.name}！`;
+                userGreeting.style.display = 'inline';
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+            } else {
+                userGreeting.style.display = 'none';
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+            }
+        }
+
+        // 習慣分析
+        document.getElementById('habitsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                showNotification('請先登入以使用AI分析功能', 'error');
+                showModal('loginModal');
+                return;
+            }
+
+            const formData = new FormData(this);
+            const habitsData = {};
+            formData.forEach((value, key) => {
+                habitsData[key] = value;
+            });
+
+            // AI分析
+            const analysis = sustainabilityAI.analyzeHabits(habitsData);
+            
+            // 生成個人化挑戰
+            generatePersonalizedChallenges(habitsData);
+            
+            // 顯示結果
+            showNotification('AI分析完成！已為您生成專屬的永續挑戰計劃');
+            showSection('challenges');
+        });
+
+        function generatePersonalizedChallenges(habitsData) {
+            const recommendations = sustainabilityAI.generateRecommendations(habitsData);
+            const challengesList = document.getElementById('challengesList');
+            
+            // 清空現有挑戰
+            challengesList.innerHTML = '';
+            
+            // 根據AI建議生成挑戰
+            recommendations.forEach((rec, index) => {
+                const challenge = {
+                    id: Date.now() + index,
+                    title: rec.title,
+                    description: rec.description,
+                    culturalWisdom: rec.culturalWisdom,
+                    status: 'pending',
+                    progress: 0,
+                    category: rec.type
+                };
+                
+                challenges.push(challenge);
+                addChallengeToDOM(challenge);
+            });
+        }
+
+        function addChallengeToDOM(challenge) {
+            const challengesList = document.getElementById('challengesList');
+            const statusClasses = {
+                'pending': 'status-pending',
+                'progress': 'status-progress', 
+                'completed': 'status-completed'
+            };
+            
+            const statusLabels = {
+                'pending': '待開始',
+                'progress': '進行中',
+                'completed': '已完成'
+            };
+            
+            const challengeElement = document.createElement('div');
+            challengeElement.className = 'challenge-item';
+            challengeElement.innerHTML = `
+                <div class="challenge-header">
+                    <div class="challenge-title">${challenge.title}</div>
+                    <div class="challenge-status ${statusClasses[challenge.status]}">${statusLabels[challenge.status]}</div>
+                </div>
+                <p>${challenge.description}</p>
+                ${challenge.culturalWisdom ? `<p style="margin-top: 1rem; font-style: italic; color: var(--secondary);">💡 文化智慧：${challenge.culturalWisdom}</p>` : ''}
+                ${challenge.status === 'progress' ? `
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: ${challenge.progress}%;">${challenge.progress}%</div>
+                    </div>
+                ` : ''}
+                <div style="margin-top: 1rem;">
+                    ${challenge.status === 'pending' ? `<button class="btn" onclick="startChallenge(${challenge.id})">開始挑戰</button>` : ''}
+                    ${challenge.status === 'progress' ? `<button class="btn" onclick="updateProgress(${challenge.id})">更新進度</button>` : ''}
+                </div>
+            `;
+            
+            challengesList.appendChild(challengeElement);
+        }
+
+        function startChallenge(challengeId) {
+            const challenge = challenges.find(c => c.id === challengeId);
+            if (challenge) {
+                challenge.status = 'progress';
+                challenge.progress = 10;
+                
+                // 重新渲染挑戰列表
+                renderChallenges();
+                showNotification(`已開始「${challenge.title}」挑戰！加油！`);
+            }
+        }
+
+        function updateProgress(challengeId) {
+            const challenge = challenges.find(c => c.id === challengeId);
+            if (challenge) {
+                challenge.progress += 20;
+                if (challenge.progress >= 100) {
+                    challenge.status = 'completed';
+                    challenge.progress = 100;
+                    
+                    // 獎勵NFT
+                    earnNFT(challenge.category);
+                    showNotification(`恭喜完成「${challenge.title}」挑戰！已獲得NFT獎勵！`);
+                } else {
+                    showNotification(`「${challenge.title}」進度更新：${challenge.progress}%`);
+                }
+                
+                // 重新渲染
+                renderChallenges();
+                updateProgressStats();
+            }
+        }
+
+        function renderChallenges() {
+            const challengesList = document.getElementById('challengesList');
+            challengesList.innerHTML = '';
+            challenges.forEach(challenge => addChallengeToDOM(challenge));
+        }
+
+        function generateNewChallenge() {
+            if (!currentUser) {
+                showNotification('請先登入以生成新挑戰', 'error');
+                showModal('loginModal');
+                return;
+            }
+
+            const newChallenge = sustainabilityAI.generatePersonalizedChallenge(sustainabilityAI.userModel.preferences);
+            challenges.push(newChallenge);
+            addChallengeToDOM(newChallenge);
+            showNotification('已為您生成新的永續挑戰！');
+        }
+
+        // NFT系統
+        function earnNFT(category) {
+            const nftTemplates = {
+                'diet': { emoji: '🥗', title: '永續食尚家', description: '完成飲食永續挑戰' },
+                'transport': { emoji: '🚲', title: '綠色騎士', description: '完成交通永續挑戰' },
+                'diy': { emoji: '🎨', title: '循環藝術師', description: '完成回收創藝挑戰' },
+                'shopping': { emoji: '🛍️', title: '智慧消費者', description: '完成永續購物挑戰' }
+            };
+            
+            const template = nftTemplates[category] || nftTemplates['diy'];
+            const newNFT = {
+                id: Date.now(),
+                ...template,
+                earned: true,
+                earnedDate: new Date().toLocaleDateString()
+            };
+            
+            nftCollection.push(newNFT);
+            renderNFTGallery();
+            userProgress.nftCount++;
+        }
+
+        function renderNFTGallery() {
+            const gallery = document.getElementById('nftGallery');
+            gallery.innerHTML = '';
+            
+            nftCollection.forEach(nft => {
+                if (nft.earned) {
+                    const nftElement = document.createElement('div');
+                    nftElement.className = 'nft-card pulse';
+                    nftElement.innerHTML = `
+                        <div class="nft-image">${nft.emoji}</div>
+                        <div class="nft-info">
+                            <div class="nft-title">${nft.title}</div>
+                            <div class="nft-description">${nft.description}</div>
+                            ${nft.earnedDate ? `<div style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">獲得日期：${nft.earnedDate}</div>` : ''}
+                        </div>
+                    `;
+                    gallery.appendChild(nftElement);
+                }
+            });
+        }
+
+        // 進度追蹤更新
+        function updateProgressStats() {
+            userProgress.completedChallenges = challenges.filter(c => c.status === 'completed').length;
+            userProgress.sustainabilityScore = Math.min(100, 60 + userProgress.completedChallenges * 2);
+            userProgress.sustainabilityPoints = userProgress.completedChallenges * 15 + userProgress.nftCount * 20;
+        }
+
+        // 模擬Google Maps集成
+        function initializeMap() {
+            // 這裡將整合真實的Google Maps API
+            console.log('Google Maps API 將在此處初始化');
+        }
+
+        // 頁面載入完成後的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化介面
+            updateUserInterface();
+            renderNFTGallery();
+            
+            // 模擬載入一些初始挑戰
+            challenges.forEach(challenge => addChallengeToDOM(challenge));
+            
+            // 點擊外部關閉模態框
+            window.onclick = function(event) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            };
+            
+            // 文件上傳處理
+            document.getElementById('lifePhotos').addEventListener('change', function(e) {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    showNotification(`已選擇 ${files.length} 張照片，AI將分析您的生活習慣`);
+                }
+            });
+        });
+    </script>
+</body>
+</html> id="loginEmail" placeholder="請輸入您的電子信箱">
+                </div>
+                <div class="form-group">
+                    <label>密碼</label>
+                    <input type="password" id="loginPassword" placeholder="請輸入密碼">
+                </div>
+                <button class="btn" onclick="login()" style="width: 100%; margin-bottom: 1rem;">登入</button>
+                <p style="text-align: center;">
+                    還沒有帳號？ <a href="#" onclick="toggleForm()" style="color: var(--nature); text-decoration: underline; cursor: pointer;">立即註冊</a>
+                </p>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <h3>註冊</h3>
+                <div class="form-group">
+                    <label>姓名</label>
+                    <input type="text" id="registerName" placeholder="請輸入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label>電子信箱</label>
+                    <input type="email"
